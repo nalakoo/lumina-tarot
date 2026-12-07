@@ -1,0 +1,474 @@
+:root {
+  --bg-deep: #090713;
+  --bg-surface: #130f25;
+  --bg-card: #1a1433;
+  --bg-elevated: #231b42;
+  --border-subtle: rgba(212, 175, 55, 0.22);
+  --border-strong: rgba(212, 175, 55, 0.55);
+  --gold-primary: #d4af37;
+  --gold-light: #f3dc93;
+  --gold-dim: #9c7e24;
+  --purple-accent: #8b5cf6;
+  --text-main: #f5f2ff;
+  --text-muted: #b4a9d6;
+  --text-dim: #7f73a3;
+  --danger: #f87171;
+  --success: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(91, 127, 166, 0.16), transparent 48%),
+    radial-gradient(circle at 82% 88%, rgba(125, 155, 133, 0.12), transparent 48%),
+    #0e111f;
+  color: var(--text-main);
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Cinzel', 'Noto Sans KR', serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.48);
+}
+
+/* Reusable glass / arcana panels */
+.arcana-panel {
+  background: linear-gradient(160deg, rgba(28, 21, 53, 0.92), rgba(16, 12, 33, 0.96));
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.arcana-input {
+  width: 100%;
+  background: rgba(9, 7, 19, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.arcana-input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+.arcana-input::placeholder {
+  color: var(--text-dim);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(243, 220, 147, 0.45);
+  background: linear-gradient(135deg, #c99e28 0%, #ebd07c 50%, #b5891d 100%);
+  color: #160f24;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.24);
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.36);
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--gold-primary);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 3D Tarot Card Flip */
+.tarot-card-scene {
+  perspective: 1200px;
+}
+
+.tarot-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tarot-card-front {
+  transform: rotateY(180deg);
+}
+
+/* Fan / Spread interactive cards */
+.spread-card-item {
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease,
+    filter 0.26s ease,
+    opacity 0.25s ease;
+  transform-origin: bottom center;
+}
+
+.spread-card-item:hover:not(:disabled) {
+  transform: translateY(-22px) scale(1.06) !important;
+  z-index: 60 !important;
+  filter: drop-shadow(0 14px 24px rgba(212, 175, 55, 0.38));
+}
+
+@keyframes shufflePulse {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(-10px) scale(0.95);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.is-shuffling .spread-card-item {
+  animation: shufflePulse 0.45s ease;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes luminaShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.32;
+  }
+  70% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.card-holo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.card-holo-sheen::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 55%;
+  height: 120%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 196, 0.22),
+    rgba(196, 181, 253, 0.16),
+    transparent
+  );
+  animation: luminaShimmer 4.8s ease-in-out infinite;
+}
+
+@keyframes twinkleFloat {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.lumina-twinkle {
+  animation: twinkleFloat 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.admin-split-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .admin-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Enchanted Forest Theme for Customer Entry & Experience */
+.forest-sanctuary {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #051611;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(8, 38, 30, 0.24) 0%, rgba(4, 15, 11, 0.72) 82%),
+    linear-gradient(180deg, rgba(4, 16, 12, 0.52) 0%, rgba(5, 20, 15, 0.26) 46%, rgba(4, 14, 11, 0.76) 100%),
+    url('/brand/forest-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+.forest-sanctuary .arcana-panel {
+  background: linear-gradient(165deg, rgba(10, 36, 29, 0.88), rgba(5, 20, 16, 0.93));
+  border: 1px solid rgba(196, 164, 86, 0.42);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(34, 197, 94, 0.08),
+    inset 0 1px 0 rgba(250, 224, 140, 0.14);
+}
+
+.forest-entry-frame {
+  position: relative;
+  max-width: 540px;
+  margin: 18px auto 28px;
+  padding: 42px 34px 36px;
+  text-align: center;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
+    linear-gradient(170deg, rgba(11, 41, 33, 0.91) 0%, rgba(6, 24, 19, 0.95) 100%);
+  border: 2px solid #9e7f38;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.72),
+    0 0 38px rgba(45, 212, 140, 0.14),
+    inset 0 0 0 1px rgba(243, 220, 147, 0.28),
+    inset 0 0 48px rgba(8, 30, 24, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.forest-entry-frame::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 15px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  pointer-events: none;
+}
+
+.forest-key-medallion {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: -10px auto 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #244f3f 0%, #0b261e 72%);
+  border: 2px solid #c9a245;
+  box-shadow:
+    0 0 0 4px rgba(13, 44, 34, 0.9),
+    0 0 0 5.5px rgba(154, 186, 114, 0.45),
+    0 0 26px rgba(243, 206, 102, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fde68a;
+}
+
+.forest-code-wrap {
+  position: relative;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(90deg, #7d6229 0%, #dfc06c 50%, #7d6229 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 245, 200, 0.35);
+}
+
+.forest-code-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  padding: 15px 38px;
+  background: linear-gradient(180deg, #272030 0%, #17131e 100%);
+  color: #fdf6dc;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.forest-code-input::placeholder {
+  color: rgba(216, 204, 174, 0.42);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+}
+
+.forest-enter-btn {
+  position: relative;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: 1.5px solid #f7df8d;
+  background: linear-gradient(180deg, #fce8a2 0%, #ebc560 48%, #c7932a 100%);
+  color: #211706;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 28px rgba(236, 186, 68, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(120, 79, 12, 0.42);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+}
+
+.forest-enter-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 34px rgba(246, 202, 84, 0.52),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+}
+
+.forest-enter-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.forest-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 160, 92, 0.58);
+  background: linear-gradient(180deg, rgba(16, 48, 37, 0.86), rgba(9, 28, 22, 0.92));
+  color: #ecfdf5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.forest-admin-pill:hover {
+  border-color: #f3dc93;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.28);
+}
+
+@media (max-width: 520px) {
+  .forest-sanctuary {
+    background-attachment: scroll;
+  }
+  .forest-entry-frame {
+    padding: 36px 24px 38px;
+    margin: 10px auto 20px;
+  }
+  .forest-code-input {
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    padding: 13px 28px;
+  }
+}

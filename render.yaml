@@ -1,0 +1,16 @@
+# Render 배포 설정 (무료 요금제)
+# shortcut: 무료 요금제는 저장 공간이 없어 재시작·재배포 때 손님 데이터(SQLite)가 지워짐. 실제 운영 전 유료 요금제 + disk(DATA_DIR=/var/data)로 바꿀 것
+services:
+  - type: web
+    name: lumina-tarot
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ENABLE_PUBLIC_TUNNEL
+        value: "false"
+      - key: ADMIN_PASSWORD
+        sync: false
