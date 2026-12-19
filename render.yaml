@@ -1,0 +1,23 @@
+# Render 무료 웹 서비스 설정. Render 대시보드의 New > Blueprint 에서 이 저장소를 고르면 읽힌다.
+services:
+  - type: web
+    name: lumina-tarot
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/public-config
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ENABLE_PUBLIC_TUNNEL
+        value: "false"
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+      # 아래 셋은 Render 화면에서 직접 입력 (sync: false = 저장소에 값을 두지 않음)
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+/data/
+.env
+.env.*
+!.env.example
+.playwright-mcp/
+.claude/settings.local.json
+# 고객 정보·홍보물·사주 풀이는 저장소에 올리지 않는다 (배포에 필요 없음)
+samples/
+reports/
+research_notes/
+marketing/
+kakao-full-reading.png
