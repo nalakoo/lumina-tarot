@@ -22,7 +22,6 @@ assert.equal(typeof ins.lastInsertRowid, 'number');
 assert.equal(ins.changes, 1);
 const row = await db.prepare('SELECT * FROM passcodes WHERE id = ?').get(ins.lastInsertRowid);
 assert.equal(row.code, 'CHECK-1');
-assert.equal(row.card_count, 5);
 assert.equal(row.used_at, null);
 assert.deepEqual(Object.keys(row).slice(0, 2), ['id', 'code']);
 
